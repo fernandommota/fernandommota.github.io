@@ -78,7 +78,7 @@ cv:
         end_date: 2022-03
         highlights:
           - "Founded and ran an analytics consultancy for agribusiness, from requirements with business leaders to deployment."
-          - "**Agribusiness analytics platform:** BI platform for a cattle producers association with 600+ producers and about 1,200 farms, with drill-down from executive KPIs to individual producers; it replaced manual reporting that took weeks and gave auditable metrics for negotiations with industry partners."
+          - "**Agribusiness analytics platform:** BI platform for a cattle producers association with about 300 producers and 800 farms, with drill-down from executive KPIs to individual producers; it replaced manual reporting that took weeks and gave auditable metrics for negotiations with industry partners."
           - "Data warehouse design, ETL, OLAP cubes, reports and dashboards (Pentaho)."
           - "ERP, web and mobile development (Python/Django, Node.js APIs, Ionic)."
 

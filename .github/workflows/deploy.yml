@@ -97,6 +97,8 @@ jobs:
           pip3 install --upgrade nbconvert
           export JEKYLL_ENV=production
           bundle exec jekyll build
+          # jekyll-polyglot copies assets into each language folder; pages only reference /assets/.
+          rm -rf _site/pt-br/assets
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss

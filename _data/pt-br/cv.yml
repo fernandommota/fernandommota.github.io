@@ -1,0 +1,141 @@
+# Portuguese version of _data/cv.yml, used by jekyll-polyglot for /pt-br/cv/.
+# Keep the section keys (Education, Experience, Awards, Skills, Languages) in
+# English: the CV template picks each section's renderer by its key. The visible
+# headings are translated on the page by assets/js/theme.js.
+cv:
+  name: Fernando Maia da Mota
+  label: Engenheiro de Software de Dados e IA | IA aplicada, MLOps, plataformas de dados em nuvem | Doutorando na UFMS
+  email: fernando.mota@ufms.br
+  location: Campo Grande, MS, Brasil
+  image: ""
+  summary: Doutorando na FACOM/UFMS, pesquisando anonimização de textos diante da capacidade de inferência de modelos de linguagem de grande porte, e Senior Data & AI Software Engineer no LIA, onde construo sistemas de IA em produção para documentos jurídicos da Procuradoria-Geral do Estado de Mato Grosso do Sul (PGE-MS). Mais de 15 anos na indústria construindo plataformas de dados e sistemas de IA aplicada, incluindo a liderança técnica de um time de dados e IA que cresceu de 3 para 12 pessoas e entregou um lakehouse analítico, uma plataforma corporativa de LLMs e aplicações RAG em produção.
+
+  social_networks:
+    - network: GitHub
+      username: fernandommota
+    - network: LinkedIn
+      username: fernandommota
+    - network: ORCID
+      username: 0009-0007-4266-455X
+
+  sections:
+    Education:
+      - institution: Universidade Federal de Mato Grosso do Sul (UFMS)
+        location: Campo Grande, Brasil
+        url: https://www.facom.ufms.br/
+        area: Ciência da Computação
+        studyType: Doutorado (em andamento)
+        start_date: 2024-03
+        end_date: present
+        highlights:
+          - "Pesquisa: anonimização de textos diante da capacidade de inferência de modelos de linguagem de grande porte."
+          - "Orientador: Prof. Edson Takashi Matsubara. Coorientador: Prof. Jonathan de Andrade Silva."
+
+      - institution: Universidade Federal de Mato Grosso do Sul (UFMS)
+        location: Campo Grande, Brasil
+        area: Computação Aplicada
+        studyType: Mestrado profissional
+        start_date: 2013
+        end_date: 2016
+        highlights:
+          - "Dissertação: Uma Abordagem de Análises OLAP e de Mineração de Dados para Suporte à Tomada de Decisão no Setor da Pecuária de Corte do Brasil."
+          - "Orientador: Prof. Renato Porfirio Ishii. Coorientador: Rodrigo da Costa Gomes."
+
+      - institution: Universidade Federal de Mato Grosso do Sul (UFMS), câmpus de Coxim
+        location: Coxim, Brasil
+        area: Sistemas de Informação
+        studyType: Bacharelado
+        start_date: 2007
+        end_date: 2011
+        highlights:
+          - "Trabalho de conclusão: Uma Estratégia para Publicação dos Dados da Base do CEB-INEP/MEC no Padrão Linked Open Data."
+          - "Orientadora: Profa. Karen Kiomi Nakazato. Coorientador: Prof. Marcelo Augusto Santos Turine."
+
+    Experience:
+      - company: LIA – Laboratório de Inteligência Artificial
+        position: Senior Data & AI Software Engineer (IA aplicada)
+        location: Campo Grande, Brasil
+        start_date: 2026-02
+        end_date: present
+        highlights:
+          - "Projeto de inovação no setor público que automatiza processos judiciais da Procuradoria-Geral do Estado de Mato Grosso do Sul (PGE-MS), com foco em processos de saúde."
+          - "Desenho de arquiteturas de solução e de dados para sistemas de IA em produção: análise de documentos, automação de textos jurídicos e apoio a cálculos periciais."
+          - "NLP e machine learning sobre grandes volumes de documentos jurídicos; pipelines com IA que automatizam fluxos de trabalho repetitivos."
+          - "Integração com os sistemas de dados do governo, com atenção a precisão, auditabilidade e governança."
+
+      - company: Grupo Plaenge
+        position: Data Science and AI Tech Lead
+        start_date: 2022-04
+        end_date: 2026-01
+        highlights:
+          - "Formei e liderei o time de dados, de 3 para 12 pessoas, em engenharia de dados, analytics engineering e IA aplicada; defini padrões técnicos e fui mentor de profissionais vindos da economia e da análise de negócios."
+          - "**Plataforma corporativa de IA (LLM hub):** projetei uma API interna única para acesso a LLMs, com autenticação, auditoria e guardrails por padrão, além de endpoints compartilhados de embeddings e RAG. Ela atende um chat de pré-vendas com IA generativa, com 200 a 300 conversas por dia, e uma ferramenta interna de busca de especialistas."
+          - "**Plataforma de análise de BIM:** modelei como grafos os modelos de construção em IFC e os carreguei num lakehouse Bronze/Silver/Gold com mais de 70 obras ativas e 50 concluídas (mais de 700 modelos), dando ao time de BIM indicadores entre projetos sobre a qualidade dos modelos e o histórico de conflitos. Provas de conceito: [gnn_bim](https://github.com/fernandommota/gnn_bim), [graphrag_bim](https://github.com/fernandommota/graphrag_bim)."
+          - "**Sincronização do CRM com o lakehouse:** sincronização incremental dos dados do Microsoft Dynamics (Dataverse) em tabelas Delta, que tirou as análises do CRM e reduziu o armazenamento do Dataverse de cerca de 750 GB para 200 GB."
+          - "**Schedule:** framework declarativo de ingestão em Spark e Delta Lake (Azure Synapse) que permitiu a engenheiros juniores adicionar fontes por configuração; executou cerca de 20 mil jobs de ingestão por mês no pico."
+          - "Liderei a migração das soluções em QlikView e dos relatórios Power BI locais para um lakehouse em nuvem, com tabelas Delta e uma camada semântica governada em workspaces do Power BI."
+          - "Lakehouse em Azure Data Lake e Delta Lake, com Azure Synapse, Data Factory, Apache Spark, Airflow e DuckDB. O trabalho de arquitetura contribuiu para uma redução estimada de 25% a 35% nos custos de processamento analítico."
+
+      - company: Bov BI – Business Intelligence para o Agronegócio
+        position: Fundador e Arquiteto de Dados
+        start_date: 2016-03
+        end_date: 2022-03
+        highlights:
+          - "Fundei e conduzi uma consultoria de dados para o agronegócio, do levantamento de requisitos com a liderança dos clientes até a implantação."
+          - "**Plataforma de análise para o agronegócio:** plataforma de BI para uma associação de pecuaristas com cerca de 300 produtores e 800 fazendas, com drill-down dos indicadores executivos até cada produtor; substituiu relatórios manuais que levavam semanas e trouxe métricas auditáveis para as negociações com a indústria."
+          - "Projeto de data warehouses, ETL, cubos OLAP, relatórios e dashboards (Pentaho)."
+          - "Desenvolvimento de ERP, web e mobile (Python/Django, APIs em Node.js, Ionic)."
+
+      - company: IT4biz IT Solutions
+        position: Analista de BI Sênior e Instrutor de Business Intelligence
+        start_date: 2012-01
+        end_date: 2015-12
+        highlights:
+          - "Instrutor da suíte Pentaho; desenvolvimento de cubos OLAP, dashboards e processos de ETL."
+          - "Principal committer de extensões open source da comunidade Pentaho: [Kettle Web Integrator](https://github.com/it4biz/kettle-web-integrator) (camada de integração web para o Pentaho Data Integration), [Saiku Chart Plus](https://github.com/it4biz/SaikuChartPlus) (gráficos adicionais para o Saiku Analytics) e [Pentaho CE Audit](https://github.com/it4biz/pentaho-ce-audit) (auditoria e monitoramento para o Pentaho Community Edition)."
+
+      - company: Universidade Federal de Mato Grosso do Sul (UFMS)
+        position: Professor Substituto
+        start_date: 2014-08
+        end_date: 2015-07
+        url: https://fernandommota.github.io/academy/
+        highlights:
+          - "Introdução aos Sistemas Digitais; Fundamentos de Programação Orientada a Objetos; Tópicos em Sistemas de Informação; Análise e Projeto de Software; Algoritmos e Programação."
+
+      - company: Universidade Federal de Mato Grosso do Sul (UFMS)
+        position: Pesquisador de Iniciação Científica e Assistente de Projetos
+        start_date: 2009-01
+        end_date: 2011-06
+        highlights:
+          - "Data webhouse que consolidou os dados nacionais do Censo Escolar do INEP e os sistemas estaduais de educação, com drill-down do estado até o aluno e indicadores como distorção idade-série e insumos do IDEB."
+          - "Pesquisa em data warehousing, Linked Data e desenvolvimento web; analista dos sistemas de educação a distância e de avaliação institucional da UFMS."
+
+    Awards:
+      - title: Aluno Destaque da turma de 2011, Bacharelado em Sistemas de Informação (UFMS/CPCX)
+        date: 2011
+        awarder: Sociedade Brasileira de Computação (SBC)
+
+      - title: Moção de Aplausos
+        date: 2010
+        awarder: Conselho de Câmpus, UFMS câmpus de Coxim
+
+      - title: 2º lugar na apresentação de artigos aceitos, XXVII ENECOMP
+        date: 2009
+        awarder: Congresso Nacional dos Estudantes de Computação (ENECOMP)
+
+    Skills:
+      - name: IA aplicada e LLMs
+        keywords: [RAG, embeddings, agentes de IA, plataformas e governança de LLMs, GraphRAG, graph neural networks]
+      - name: Engenharia de dados
+        keywords: [Lakehouse (Bronze/Silver/Gold), Apache Spark, Delta Lake, Airflow, Azure Synapse, Azure Data Factory, data warehousing, OLAP]
+      - name: Linguagens e ferramentas
+        keywords: [Python, SQL, Neo4j, Power BI, Pentaho, Docker]
+      - name: Nuvem
+        keywords: [Microsoft Azure, Azure AI Foundry, AWS]
+
+    Languages:
+      - name: Português
+        summary: Nativo
+
+      - name: Inglês
+        summary: Fluência profissional
