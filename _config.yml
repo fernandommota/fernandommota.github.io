@@ -244,6 +244,17 @@ keep_files:
   - CNAME
   - .nojekyll
 
+# -----------------------------------------------------------------------------
+# Languages (jekyll-polyglot)
+# -----------------------------------------------------------------------------
+# English is served at the root and Portuguese under /pt-br/. A page is translated
+# by a copy with `lang: pt-br` and the same permalink (see _pages/pt-br/); the CV
+# data is overridden by _data/pt-br/cv.yml. Untranslated pages fall back to English.
+languages: ["en", "pt-br"]
+default_lang: "en"
+exclude_from_localization: ["assets", "robots.txt", "googleb97e4a035c8c1aa8.html"]
+parallel_localization: false
+
 # Use al_folio_core as the theme runtime; local files can still override theme files.
 theme: al_folio_core
 
@@ -269,6 +280,7 @@ plugins:
   - jekyll-toc
   - jekyll-twitter-plugin
   - jemoji
+  - jekyll-polyglot
 
   # al-folio plugins
   - al_folio_core

@@ -330,3 +330,198 @@ let updateCalendarUrl = () => {
     iframe.src = getCalendarUrl(iframe.dataset.calendarId, iframe.dataset.timezone || "UTC");
   }
 };
+
+// -----------------------------------------------------------------------------
+// Language: English at the root, Portuguese under /pt-br/ (jekyll-polyglot).
+// -----------------------------------------------------------------------------
+// - On a first visit to an English page, a browser whose preferred language is
+//   Portuguese is sent to the Portuguese version. Any other language stays in
+//   English. Portuguese URLs are never redirected, so shared links and crawlers
+//   keep the page they asked for.
+// - The navbar button switches language and remembers the choice.
+// - On Portuguese pages, the few fixed strings that come from the theme are
+//   translated (section headings, CV labels, search placeholders).
+(() => {
+  const STORAGE_KEY = "site-lang";
+  const PT_PREFIX = "/pt-br";
+  const path = window.location.pathname;
+  const isPt = path === PT_PREFIX || path.startsWith(PT_PREFIX + "/");
+
+  const readChoice = () => {
+    try {
+      return localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  };
+  const saveChoice = (lang) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // Storage can be blocked (private mode); the switch still works for this page.
+    }
+  };
+
+  const ptUrl = () => PT_PREFIX + path + window.location.search + window.location.hash;
+  const enUrl = () => (path.slice(PT_PREFIX.length) || "/") + window.location.search + window.location.hash;
+
+  const browserPrefersPt = () => {
+    const preferred = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    return preferred.toLowerCase().startsWith("pt");
+  };
+  const isBot = () => navigator.webdriver || /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent);
+
+  if (!isPt && readChoice() === null && browserPrefersPt() && !isBot()) {
+    window.location.replace(ptUrl());
+    return;
+  }
+
+  const PT_STRINGS = {
+    news: "notícias",
+    "selected publications": "publicações selecionadas",
+    "Contact Information": "Informações de contato",
+    Name: "Nome",
+    "Professional Title": "Título profissional",
+    Email: "E-mail",
+    "Professional Summary": "Resumo profissional",
+    Experience: "Experiência",
+    Education: "Formação",
+    Awards: "Prêmios",
+    Skills: "Competências",
+    Languages: "Idiomas",
+  };
+  const PT_PLACEHOLDERS = {
+    "Type to filter": "Digite para filtrar",
+    "Type to start searching": "Digite para buscar",
+  };
+
+  const translatePage = () => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const text = node.nodeValue.trim();
+      if (Object.hasOwn(PT_STRINGS, text)) {
+        node.nodeValue = node.nodeValue.replace(text, PT_STRINGS[text]);
+      } else if (/^\d{4} - present$/.test(text)) {
+        node.nodeValue = node.nodeValue.replace("present", "atual");
+      } else if (/^[A-Z][a-z]{2} \d{2}, \d{4}$/.test(text)) {
+        // News dates such as "Sep 08, 2026" become "08 set. 2026".
+        const months = { Jan: "jan.", Feb: "fev.", Mar: "mar.", Apr: "abr.", May: "maio", Jun: "jun.", Jul: "jul.", Aug: "ago.", Sep: "set.", Oct: "out.", Nov: "nov.", Dec: "dez." };
+        const [, month, day, year] = text.match(/^(\w{3}) (\d{2}), (\d{4})$/);
+        if (months[month]) node.nodeValue = node.nodeValue.replace(text, `${day} ${months[month]} ${year}`);
+      }
+    });
+    document.querySelectorAll("[placeholder]").forEach((el) => {
+      const text = el.getAttribute("placeholder");
+      if (Object.hasOwn(PT_PLACEHOLDERS, text)) el.setAttribute("placeholder", PT_PLACEHOLDERS[text]);
+    });
+  };
+
+  // Language menu: a globe icon next to the theme toggle that opens English / Português.
+  const SWITCHER_CSS = `
+    .lang-switch { position: relative; }
+    @media (min-width: 576px) {
+      #navbar .navbar-nav { align-items: center; }
+      #navbar .navbar-nav li:has(> #search-toggle) { margin-left: 0.75rem; padding-left: 0.75rem; position: relative; }
+      #navbar .navbar-nav li:has(> #search-toggle)::before { content: ""; position: absolute; left: 0; top: 50%; height: 1.25rem;
+        transform: translateY(-50%); border-left: 1px solid var(--global-divider-color); }
+      #navbar .navbar-nav .lang-switch, #navbar .navbar-nav .toggle-container { margin-left: 0.6rem; }
+      #light-toggle { transform: none; }
+    }
+    #lang-toggle { padding: 0; border: 0; background-color: inherit; color: var(--global-text-color); cursor: pointer;
+      width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; }
+    #lang-toggle:hover, #lang-toggle[aria-expanded="true"] { color: var(--global-hover-color); }
+    .lang-menu { position: absolute; right: 0; top: 100%; margin-top: 0.5rem; min-width: 9rem; padding: 0.25rem 0; list-style: none;
+      background-color: var(--global-bg-color); border: 1px solid var(--global-divider-color); border-radius: 0.375rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); z-index: 1050; }
+    .lang-menu[hidden] { display: none; }
+    .lang-menu a { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.4rem 0.9rem;
+      color: var(--global-text-color); text-decoration: none; white-space: nowrap; }
+    .lang-menu a:hover, .lang-menu a:focus-visible { color: var(--global-hover-color); }
+    .lang-menu a[aria-current="true"] { color: var(--global-theme-color); font-weight: 600; }
+    @media (max-width: 575.98px) { .lang-menu { right: auto; left: 0; } }
+  `;
+
+  const addSwitcher = () => {
+    const menu = document.querySelector("#navbar .navbar-nav");
+    if (!menu) return;
+
+    const style = document.createElement("style");
+    style.textContent = SWITCHER_CSS;
+    document.head.appendChild(style);
+
+    const item = document.createElement("li");
+    item.className = "nav-item lang-switch";
+
+    const button = document.createElement("button");
+    button.id = "lang-toggle";
+    button.type = "button";
+    button.title = isPt ? "Idioma" : "Language";
+    button.setAttribute("aria-label", isPt ? "Mudar idioma" : "Change language");
+    button.setAttribute("aria-haspopup", "true");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", "lang-menu");
+    button.innerHTML = '<i class="fa-solid fa-globe" aria-hidden="true"></i>';
+
+    const list = document.createElement("ul");
+    list.id = "lang-menu";
+    list.className = "lang-menu";
+    list.hidden = true;
+
+    const options = [
+      { code: "en", label: "English", short: "EN", href: isPt ? enUrl() : null, current: !isPt },
+      { code: "pt-br", label: "Português", short: "PT", href: isPt ? null : ptUrl(), current: isPt },
+    ];
+    options.forEach((opt) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = opt.href || window.location.href;
+      a.hreflang = opt.code === "en" ? "en" : "pt-BR";
+      a.lang = a.hreflang;
+      a.innerHTML = `<span>${opt.label}</span><small>${opt.current ? '<i class="fa-solid fa-check" aria-hidden="true"></i>' : opt.short}</small>`;
+      if (opt.current) a.setAttribute("aria-current", "true");
+      a.addEventListener("click", (event) => {
+        saveChoice(opt.code);
+        if (opt.current) {
+          event.preventDefault();
+          close();
+        }
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+
+    const open = () => {
+      list.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+    };
+    const close = () => {
+      list.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+    };
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (list.hidden) open();
+      else close();
+    });
+    document.addEventListener("click", (event) => {
+      if (!item.contains(event.target)) close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !list.hidden) {
+        close();
+        button.focus();
+      }
+    });
+
+    item.append(button, list);
+    const themeToggle = menu.querySelector(".toggle-container");
+    menu.insertBefore(item, themeToggle);
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (isPt) translatePage();
+    addSwitcher();
+  });
+})();
